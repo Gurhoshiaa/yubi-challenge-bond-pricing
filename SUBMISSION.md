@@ -1,8 +1,8 @@
 **Submission Header:** Problem 1 – High-Precision Bond Pricing Engine  
 **Candidate Name:** Gurhoshiaa  
 **Institution & Roll Identifier:** 23BPS1006  
-**GitHub Repository Link:** [URL]  
-**Target Commit Hash:** [Exact 7-to-40 character SHA]
+**GitHub Repository Link:** https://github.com/Gurhoshiaa/yubi-challenge-bond-pricing  
+**Target Commit Hash:** 1603454c5515a9da2a55f3b0819950157e530a12
 
 ## 1. Problem Definition
 Institutional fixed-income platforms require a deterministic, high-throughput pricing engine uniting legal term-sheet conventions with portfolio risk analytics and market demand clearing. Naive engines break on ICMA quasi-coupon stubs, ex-dividend negative accrued interest, amortizing schedules, embedded options, and nonlinear demand elasticity, or trade accuracy for speed. Our engine achieves bit-exact determinism, 34-digit `Decimal` parity (`< 2.2e-12`), and >110,000 bonds/sec vectorized throughput.
