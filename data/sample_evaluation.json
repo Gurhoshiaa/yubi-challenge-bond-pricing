@@ -1,0 +1,237 @@
+{
+  "market_data": {
+    "snapshot_id": "YUBI_IN_GLOBAL_2026_06_15",
+    "valuation_date": "2026-06-15",
+    "default_curve_id": "INR_GSEC",
+    "short_rate_vol_bps": 85.0,
+    "curves": {
+      "INR_GSEC": {
+        "curve_id": "INR_GSEC",
+        "compounding": "CONTINUOUS",
+        "interpolation": "MONOTONE_CUBIC",
+        "nodes": [
+          {"tenor_years": 0.25, "rate": 0.0645},
+          {"tenor_years": 0.5, "rate": 0.0655},
+          {"tenor_years": 1.0, "rate": 0.0668},
+          {"tenor_years": 2.0, "rate": 0.0682},
+          {"tenor_years": 3.0, "rate": 0.0694},
+          {"tenor_years": 5.0, "rate": 0.0708},
+          {"tenor_years": 7.0, "rate": 0.0718},
+          {"tenor_years": 10.0, "rate": 0.0725},
+          {"tenor_years": 15.0, "rate": 0.0734},
+          {"tenor_years": 30.0, "rate": 0.0742}
+        ]
+      },
+      "USD_SOFR": {
+        "curve_id": "USD_SOFR",
+        "compounding": "CONTINUOUS",
+        "interpolation": "MONOTONE_CUBIC",
+        "nodes": [
+          {"tenor_years": 0.25, "rate": 0.0435},
+          {"tenor_years": 1.0, "rate": 0.0420},
+          {"tenor_years": 2.0, "rate": 0.0405},
+          {"tenor_years": 5.0, "rate": 0.0412},
+          {"tenor_years": 10.0, "rate": 0.0430},
+          {"tenor_years": 30.0, "rate": 0.0455}
+        ]
+      }
+    },
+    "credit_spreads": {
+      "AAA": {"1.0": 38.0, "3.0": 48.0, "5.0": 56.0, "10.0": 68.0},
+      "AA": {"1.0": 75.0, "3.0": 95.0, "5.0": 115.0, "10.0": 140.0},
+      "A": {"1.0": 150.0, "3.0": 180.0, "5.0": 205.0, "10.0": 245.0},
+      "SOVEREIGN": {"1.0": 0.0, "5.0": 0.0, "10.0": 0.0}
+    },
+    "benchmark_fixings": {
+      "MIBOR_3M": 0.0662
+    },
+    "market_clean_prices": {
+      "IN_CALLABLE_2032": 99.45,
+      "IN_CORP_AAA_2031": 101.85
+    }
+  },
+  "bonds": [
+    {
+      "instrument_id": "IN_CORP_AAA_2031",
+      "structure": "FIXED_BULLET",
+      "issue_date": "2024-05-15",
+      "maturity_date": "2031-05-15",
+      "face_value": 1000000.0,
+      "coupon_rate": 0.0815,
+      "frequency": 2,
+      "day_count": "ACT/365F",
+      "calendar": "IN_MUMBAI",
+      "business_day_convention": "MODIFIED_FOLLOWING",
+      "currency": "INR",
+      "credit_rating": "AAA",
+      "sector": "NBFC"
+    },
+    {
+      "instrument_id": "IN_GSEC_2034_EXDIV",
+      "structure": "FIXED_BULLET",
+      "issue_date": "2024-06-20",
+      "maturity_date": "2034-06-20",
+      "face_value": 100.0,
+      "coupon_rate": 0.0718,
+      "frequency": 2,
+      "day_count": "ACT/ACT_ICMA",
+      "calendar": "IN_MUMBAI",
+      "ex_div_days": 5,
+      "ex_div_business_days": true,
+      "currency": "INR",
+      "credit_rating": "SOVEREIGN",
+      "sector": "SOVEREIGN"
+    },
+    {
+      "instrument_id": "IN_NCD_AMORT_2029",
+      "structure": "AMORTIZING",
+      "issue_date": "2025-03-31",
+      "maturity_date": "2029-03-31",
+      "face_value": 100000.0,
+      "coupon_rate": 0.0890,
+      "frequency": 4,
+      "day_count": "ACT/365F",
+      "calendar": "IN_MUMBAI",
+      "equal_amortization": true,
+      "amortization_start_period": 9,
+      "currency": "INR",
+      "credit_rating": "AA",
+      "sector": "INFRA"
+    },
+    {
+      "instrument_id": "IN_STEPUP_2030",
+      "structure": "STEP_UP",
+      "issue_date": "2025-04-10",
+      "maturity_date": "2030-06-30",
+      "face_value": 100.0,
+      "coupon_rate": 0.0750,
+      "frequency": 2,
+      "day_count": "ACT/365F",
+      "stub_convention": "SHORT_FIRST",
+      "step_coupons": [
+        {"effective_date": "2027-06-30", "coupon_rate": 0.0835},
+        {"effective_date": "2029-06-30", "coupon_rate": 0.0920}
+      ],
+      "currency": "INR",
+      "credit_rating": "AA"
+    },
+    {
+      "instrument_id": "IN_FRN_MIBOR_2028",
+      "structure": "FLOATING_RATE",
+      "issue_date": "2025-06-15",
+      "maturity_date": "2028-06-15",
+      "face_value": 100.0,
+      "coupon_rate": 0.0662,
+      "frequency": 4,
+      "day_count": "ACT/360",
+      "accrual_adjusted": true,
+      "benchmark_index": "MIBOR_3M",
+      "spread_bps": 145.0,
+      "floor_rate": 0.0600,
+      "cap_rate": 0.1050,
+      "currency": "INR",
+      "credit_rating": "AA"
+    },
+    {
+      "instrument_id": "IN_CALLABLE_2032",
+      "structure": "CALLABLE",
+      "issue_date": "2025-06-15",
+      "maturity_date": "2032-06-15",
+      "face_value": 100.0,
+      "coupon_rate": 0.0875,
+      "frequency": 2,
+      "day_count": "ACT/365F",
+      "embedded_options": [
+        {"option_type": "CALL", "exercise_date": "2028-06-15", "strike_price": 101.50},
+        {"option_type": "CALL", "exercise_date": "2030-06-15", "strike_price": 100.50}
+      ],
+      "currency": "INR",
+      "credit_rating": "AA"
+    },
+    {
+      "instrument_id": "IN_PUTTABLE_2030",
+      "structure": "PUTTABLE",
+      "issue_date": "2025-06-15",
+      "maturity_date": "2030-06-15",
+      "face_value": 100.0,
+      "coupon_rate": 0.0790,
+      "frequency": 2,
+      "day_count": "ACT/365F",
+      "embedded_options": [
+        {"option_type": "PUT", "exercise_date": "2028-06-15", "strike_price": 100.00}
+      ],
+      "currency": "INR",
+      "credit_rating": "AA"
+    },
+    {
+      "instrument_id": "IN_ZERO_STRIP_2029",
+      "structure": "ZERO_COUPON",
+      "issue_date": "2024-06-15",
+      "maturity_date": "2029-06-15",
+      "face_value": 100.0,
+      "coupon_rate": 0.0,
+      "frequency": 0,
+      "day_count": "ACT/365F",
+      "currency": "INR",
+      "credit_rating": "AAA"
+    },
+    {
+      "instrument_id": "US_GLOBAL_30360_2033",
+      "structure": "FIXED_BULLET",
+      "issue_date": "2025-01-10",
+      "maturity_date": "2033-05-15",
+      "face_value": 1000.0,
+      "coupon_rate": 0.0525,
+      "frequency": 2,
+      "day_count": "30/360_US",
+      "calendar": "US_NYSE",
+      "stub_convention": "LONG_FIRST",
+      "spread_curve_id": "USD_SOFR",
+      "currency": "USD",
+      "credit_rating": "AA"
+    },
+    {
+      "instrument_id": "BR_BUS252_2028",
+      "structure": "FIXED_BULLET",
+      "issue_date": "2025-06-15",
+      "maturity_date": "2028-06-15",
+      "face_value": 100.0,
+      "coupon_rate": 0.0950,
+      "frequency": 1,
+      "day_count": "BUS/252",
+      "calendar": "IN_MUMBAI",
+      "currency": "INR",
+      "credit_rating": "A"
+    }
+  ],
+  "demand_schedules": [
+    {
+      "instrument_id": "IN_CORP_AAA_2031",
+      "curve_type": "ORDER_BOOK",
+      "target_quantity": 250.0,
+      "orders": [
+        {"limit_clean_price_pct": 102.60, "quantity": 60.0},
+        {"limit_clean_price_pct": 102.25, "quantity": 95.0},
+        {"limit_clean_price_pct": 101.90, "quantity": 120.0},
+        {"limit_clean_price_pct": 101.50, "quantity": 140.0},
+        {"limit_clean_price_pct": 101.00, "quantity": 180.0}
+      ]
+    },
+    {
+      "instrument_id": "IN_NCD_AMORT_2029",
+      "curve_type": "LOGISTIC_BOOK",
+      "target_quantity": 300.0,
+      "reference_price_pct": 100.25,
+      "max_quantity": 500.0,
+      "logistic_steepness": 22.0
+    },
+    {
+      "instrument_id": "IN_CALLABLE_2032",
+      "curve_type": "ISOELASTIC",
+      "target_quantity": 150.0,
+      "reference_price_pct": 100.0,
+      "reference_quantity": 125.0,
+      "price_elasticity": -3.2
+    }
+  ]
+}

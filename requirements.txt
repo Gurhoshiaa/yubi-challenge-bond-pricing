@@ -1,0 +1,8 @@
+numpy==2.4.3
+scipy==1.17.1
+pydantic==2.12.5
+orjson==3.11.9
+typer==0.24.1
+rich==14.3.3
+pytest==9.1.1
+mpmath==1.3.0
